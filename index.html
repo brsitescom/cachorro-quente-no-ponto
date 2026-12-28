@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cachorro Quente No Ponto | Bigorrilho - Curitiba</title>
+  <meta name="description" content="Cachorro Quente No Ponto, Rua Padre Anchieta, 2177, Bigorrilho, Curitiba. Confira o cardápio e faça seu pedido pelo WhatsApp.">
+  <style>
+    :root { --red:#d62828; --red-dark:#a61c1c; --yellow:#fcbf49; --yellow-dark:#e6a82e; --black:#111; --dark:#1a1a1a; --white:#fff; --gray:#b3b3b3; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:Arial,Helvetica,sans-serif; background:var(--black); color:var(--white); line-height:1.5; }
+    header { position:sticky; top:0; z-index:100; background:rgba(17,17,17,.96); border-bottom:1px solid #333; backdrop-filter:blur(8px); }
+    .nav-container { max-width:1180px; margin:auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:15px; }
+    .brand { display:flex; align-items:center; gap:10px; color:white; text-decoration:none; font-weight:800; }
+    .brand-badge { background:var(--red); color:var(--yellow); padding:7px 10px; border-radius:6px; font-size:14px; }
+    .brand-name span { color:var(--yellow); }
+    nav ul { display:flex; list-style:none; gap:20px; }
+    nav a { color:white; text-decoration:none; font-size:14px; }
+    nav a:hover { color:var(--yellow); }
+    button { font-family:inherit; }
+    .cart-toggle-btn { background:var(--yellow); color:var(--black); border:none; padding:10px 15px; border-radius:8px; font-weight:800; cursor:pointer; }
+    .cart-count { background:var(--red); color:white; padding:2px 7px; border-radius:20px; margin-left:5px; }
+    .hero { background:linear-gradient(135deg,#111,#260b0b); border-bottom:4px solid var(--yellow); padding:65px 20px; }
+    .hero-inner { max-width:1180px; margin:auto; display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; }
+    .hero-tag { display:inline-block; background:rgba(252,191,73,.15); color:var(--yellow); border:1px solid var(--yellow); padding:6px 12px; border-radius:30px; font-size:12px; font-weight:800; margin-bottom:16px; }
+    .hero h1 { font-size:clamp(34px,5vw,55px); line-height:1.1; margin-bottom:18px; }
+    .hero h1 span { color:var(--yellow); }
+    .hero p { color:var(--gray); font-size:17px; margin-bottom:25px; max-width:540px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .btn-primary,.btn-secondary { display:inline-block; border:none; padding:14px 22px; border-radius:8px; font-weight:800; text-decoration:none; cursor:pointer; font-size:15px; }
+    .btn-primary { background:var(--red); color:white; }
+    .btn-primary:hover { background:var(--red-dark); }
+    .btn-secondary { background:var(--yellow); color:var(--black); }
+    .btn-secondary:hover { background:var(--yellow-dark); }
+    .hero-image-box { background:var(--dark); border:2px dashed var(--yellow); border-radius:16px; aspect-ratio:4/3; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:25px; color:var(--gray); }
+    section { padding:65px 20px; }
+    .section-light { background:#f8f8f8; color:var(--black); }
+    .section-dark { background:var(--black); color:white; }
+    .container { max-width:1180px; margin:auto; }
+    .section-header { text-align:center; margin-bottom:35px; }
+    .section-header h2 { font-size:clamp(27px,4vw,36px); font-weight:900; margin-bottom:8px; }
+    .section-header p { opacity:.75; max-width:600px; margin:auto; }
+    .loyalty-banner { background:#fff3cd; border:1px solid #ffda6a; color:#664d03; padding:13px; border-radius:10px; text-align:center; font-weight:700; margin-bottom:25px; }
+    .category-tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:30px; }
+    .tab-btn { background:white; color:#111; border:2px solid #ddd; padding:10px 18px; border-radius:30px; font-weight:700; cursor:pointer; }
+    .tab-btn.active,.tab-btn:hover { background:var(--red); color:white; border-color:var(--red); }
+    .menu-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:22px; }
+    .product-card { background:white; color:#111; border-radius:14px; overflow:hidden; border:1px solid #e5e5e5; display:flex; flex-direction:column; box-shadow:0 4px 12px rgba(0,0,0,.06); }
+    .product-photo { background:#222; color:#aaa; height:165px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .product-photo img { width:100%; height:100%; object-fit:cover; }
+    .product-body { padding:16px; display:flex; flex-direction:column; flex:1; justify-content:space-between; gap:15px; }
+    .product-category { color:var(--red); font-size:11px; font-weight:900; text-transform:uppercase; }
+    .product-title { font-size:18px; margin:4px 0; }
+    .product-desc { font-size:13px; color:#555; }
+    .product-footer { display:flex; justify-content:space-between; align-items:center; gap:10px; border-top:1px solid #eee; padding-top:12px; }
+    .product-price { font-size:18px; font-weight:900; }
+    .add-btn { background:#111; color:var(--yellow); border:none; padding:10px 13px; border-radius:8px; font-weight:800; cursor:pointer; }
+    .add-btn:hover { background:var(--red); color:white; }
+    .about-box { background:var(--dark); border-left:5px solid var(--yellow); border-radius:12px; padding:28px; max-width:820px; margin:auto; }
+    .about-box p { color:var(--gray); margin-bottom:12px; }
+    .editable-note { display:inline-block; color:var(--yellow); background:rgba(252,191,73,.12); padding:5px 10px; border-radius:6px; font-size:12px; }
+    .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:25px; }
+    .info-card { background:white; color:#111; padding:28px; border-radius:14px; display:flex; flex-direction:column; gap:14px; }
+    .info-card h3 { color:var(--red); font-size:22px; }
+    .map-card { border-radius:14px; overflow:hidden; min-height:300px; }
+    .map-card iframe { width:100%; height:100%; min-height:300px; border:0; }
+    footer { background:#0a0a0a; color:var(--gray); text-align:center; padding:25px 15px; font-size:13px; border-top:1px solid #333; }
+    .cart-overlay { position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:200; display:none; justify-content:flex-end; }
+    .cart-overlay.open { display:flex; }
+    .cart-drawer { background:white; color:#111; width:100%; max-width:410px; height:100%; padding:20px; display:flex; flex-direction:column; gap:15px; overflow-y:auto; }
+    .cart-header { display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #eee; padding-bottom:12px; }
+    .close-cart { background:none; border:none; font-size:28px; cursor:pointer; }
+    .cart-items { flex:1; display:flex; flex-direction:column; gap:12px; }
+    .cart-item { border:1px solid #e5e5e5; border-radius:10px; padding:12px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .cart-item-info strong { display:block; font-size:14px; }
+    .cart-item-info span { font-size:12px; color:#666; }
+    .qty-controls { display:flex; align-items:center; gap:7px; }
+    .qty-btn { background:#eee; border:none; width:28px; height:28px; border-radius:6px; font-weight:900; cursor:pointer; }
+    .cart-obs label { display:block; font-weight:700; font-size:14px; margin-bottom:6px; }
+    .cart-obs textarea { width:100%; min-height:75px; padding:10px; border:1px solid #ccc; border-radius:8px; font-family:inherit; }
+    .cart-total { display:flex; justify-content:space-between; font-size:20px; font-weight:900; padding-top:12px; border-top:2px solid #eee; }
+    .whatsapp-send-btn { background:#16a34a; color:white; border:none; padding:15px; border-radius:10px; font-size:16px; font-weight:900; cursor:pointer; width:100%; }
+    .whatsapp-send-btn:hover { background:#15803d; }
+    .floating-wa { position:fixed; bottom:20px; right:20px; background:#16a34a; color:white; text-decoration:none; padding:13px 18px; border-radius:40px; font-weight:900; box-shadow:0 6px 18px rgba(0,0,0,.35); z-index:90; }
+    @media(max-width:820px) { nav { display:none; } .hero-inner,.info-grid { grid-template-columns:1fr; } .hero { padding:45px 18px; } section { padding:50px 18px; } }
+    @media(max-width:420px) { .brand-name { font-size:13px; } .brand-badge { font-size:11px; } .cart-toggle-btn { padding:9px 10px; font-size:12px; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav-container">
+    <a href="#inicio" class="brand"><span class="brand-badge">NO PONTO</span><span class="brand-name">Cachorro Quente <span>No Ponto</span></span></a>
+    <nav><ul><li><a href="#cardapio">Cardápio</a></li><li><a href="#sobre">Sobre Nós</a></li><li><a href="#localizacao">Localização</a></li><li><a href="#contato">Contato</a></li></ul></nav>
+    <button class="cart-toggle-btn" id="openCartBtn" type="button" aria-label="Abrir carrinho">Carrinho <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+<main>
+  <section class="hero" id="inicio">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-tag">Bigorrilho • Curitiba – PR</span>
+        <h1>Seu <span>cachorro-quente favorito</span> está aqui!</h1>
+        <p>Atendimento de segunda a sexta, das 18h30 às 23h, na Rua Padre Anchieta, 2177. Monte seu pedido no site e envie direto pelo WhatsApp.</p>
+        <div class="hero-actions"><a href="#cardapio" class="btn-secondary">Conheça nosso cardápio</a><button type="button" class="btn-primary" id="heroOrderBtn">Faça seu pedido</button></div>
+      </div>
+      <div class="hero-image-box"><strong>Espaço reservado para foto principal</strong><p>Adicione uma foto de um cachorro-quente da casa.</p></div>
+    </div>
+  </section>
+  <section class="section-light" id="cardapio">
+    <div class="container">
+      <div class="section-header"><h2>Nosso Cardápio Digital</h2><p>Escolha seus lanches, bebidas e adicionais e finalize seu pedido pelo WhatsApp.</p></div>
+      <div class="loyalty-banner">Não esqueça de pedir seu cartão fidelidade: complete 10 assinaturas e ganhe um DOG DUPLO!</div>
+      <div class="category-tabs" id="categoryTabs">
+        <button class="tab-btn active" data-category="Todos" type="button">Todos</button>
+        <button class="tab-btn" data-category="Cachorros-quentes" type="button">Cachorros-quentes</button>
+        <button class="tab-btn" data-category="Bebidas" type="button">Bebidas</button>
+        <button class="tab-btn" data-category="Adicionais" type="button">Adicionais</button>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+  <section class="section-dark" id="sobre">
+    <div class="container">
+      <div class="section-header"><h2>Sobre Nós</h2></div>
+      <div class="about-box"><p>[Espaço editável]: Insira aqui a história do <strong>Cachorro Quente No Ponto</strong>, a proposta da lanchonete e os diferenciais que tornam seus lanches especiais no Bigorrilho, Curitiba.</p><span class="editable-note">Texto reservado para edição do proprietário</span></div>
+    </div>
+  </section>
+  <section class="section-light" id="localizacao">
+    <div class="container">
+      <div class="section-header"><h2>Localização e Contato</h2><p>Venha retirar seu pedido ou fale conosco pelo WhatsApp.</p></div>
+      <div class="info-grid" id="contato">
+        <div class="info-card">
+          <h3>Cachorro Quente No Ponto</h3>
+          <p><strong>Endereço:</strong> Rua Padre Anchieta, 2177, Bigorrilho, Curitiba – PR</p>
+          <p><strong>Horário:</strong> Segunda a sexta, das 18h30 às 23h</p>
+          <p><strong>Telefone / WhatsApp:</strong> (41) 99872-6216</p>
+          <p><strong>Instagram:</strong> Perfil oficial a confirmar</p>
+          <div><a href="https://wa.me/5541998726216?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" class="btn-primary" style="background:#16a34a">Chamar no WhatsApp</a></div>
+        </div>
+        <div class="map-card"><iframe title="Mapa Cachorro Quente No Ponto" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua+Padre+Anchieta,+2177,+Bigorrilho,+Curitiba,+PR&amp;output=embed"></iframe></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><p>© <span id="year"></span> Cachorro Quente No Ponto — Rua Padre Anchieta, 2177, Bigorrilho, Curitiba – PR.</p></footer>
+<a href="https://wa.me/5541998726216?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" class="floating-wa">WhatsApp</a>
+<div class="cart-overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-label="Seu pedido">
+  <aside class="cart-drawer">
+    <div class="cart-header"><h3>Seu Pedido</h3><button class="close-cart" id="closeCartBtn" type="button" aria-label="Fechar carrinho">&times;</button></div>
+    <div class="cart-items" id="cartItems"><p style="color:#666">Seu carrinho está vazio.</p></div>
+    <div class="cart-obs"><label for="orderNotes">Observações do pedido</label><textarea id="orderNotes" placeholder="Ex.: sabor da bebida, escolha do queijo ou ingrediente para retirar..."></textarea></div>
+    <div class="cart-total"><span>Total:</span><span id="cartTotal">R$ 0,00</span></div>
+    <button class="whatsapp-send-btn" id="sendWhatsAppBtn" type="button">Enviar pedido pelo WhatsApp</button>
+  </aside>
+</div>
+<script>
+  const WHATSAPP_NUMBER = "5541998726216";
+  const MENU_ITEMS = [
+    {id:1,category:"Cachorros-quentes",name:"Dog Simples",description:"01 salsicha, maionese, tomate, milho e batata palha.",price:8,image:""},
+    {id:2,category:"Cachorros-quentes",name:"Dog Simples com Queijo",description:"01 salsicha, maionese, tomate, milho e batata palha. Escolha: 4 queijos, catupiry, parmesão ou cheddar.",price:9,image:""},
+    {id:3,category:"Cachorros-quentes",name:"Dog Duplo",description:"02 salsichas, maionese, tomate, milho e batata palha.",price:10,image:""},
+    {id:4,category:"Cachorros-quentes",name:"Dog Duplo com Queijo",description:"02 salsichas, maionese, tomate, milho e batata palha. Escolha: 4 queijos, catupiry, parmesão ou cheddar.",price:12,image:""},
+    {id:5,category:"Cachorros-quentes",name:"Dog Frango",description:"01 salsicha, maionese, tomate, milho, batata palha e frango desfiado. Escolha: 4 queijos, catupiry, parmesão ou cheddar.",price:12,image:""},
+    {id:6,category:"Cachorros-quentes",name:"Dog Bacon",description:"01 salsicha, maionese, tomate, milho, batata palha e bacon. Escolha: 4 queijos, catupiry, parmesão ou cheddar.",price:12,image:""},
+    {id:7,category:"Cachorros-quentes",name:"Dog Calabresa",description:"01 salsicha, maionese, tomate, milho, batata palha e calabresa. Escolha: 4 queijos, catupiry, parmesão ou cheddar.",price:12,image:""},
+    {id:8,category:"Cachorros-quentes",name:"Dog Nordestino",description:"02 salsichas, maionese, tomate, milho, batata palha, carne seca e parmesão. Escolha: 4 queijos, catupiry, parmesão ou cheddar.",price:16,image:""},
+    {id:9,category:"Cachorros-quentes",name:"Dog Monstrinho",description:"01 pão, 02 salsichas, maionese, tomate, milho, batata palha, bacon, frango desfiado, calabresa e parmesão. Escolha: 4 queijos, catupiry, parmesão ou cheddar.",price:19,image:""},
+    {id:10,category:"Cachorros-quentes",name:"Dog Monstro",description:"02 pães, 02 salsichas, maionese, tomate, milho, batata palha, bacon, frango desfiado, calabresa, carne seca e parmesão. Escolha: 4 queijos, catupiry, parmesão ou cheddar.",price:21,image:""},
+    {id:11,category:"Cachorros-quentes",name:"Dog No Ponto",description:"01 salsicha, maionese, tomate, milho e batata palha. Escolha de duas carnes: bacon, calabresa, carne seca e frango desfiado. Escolha: 4 queijos, catupiry, parmesão ou cheddar.",price:16,image:""},
+    {id:12,category:"Bebidas",name:"Refrigerante Lata",description:"Coca-Cola, Fanta Laranja, Sprite, Guaraná ou Coca-Cola Zero.",price:5,image:""},
+    {id:13,category:"Bebidas",name:"Coca-Cola 600ml",description:"Garrafa 600ml.",price:6,image:""},
+    {id:14,category:"Bebidas",name:"Coca-Cola 1 Litro",description:"Garrafa 1 litro.",price:7,image:""},
+    {id:15,category:"Bebidas",name:"Água s/ ou c/ gás",description:"Garrafa individual.",price:4,image:""},
+    {id:16,category:"Bebidas",name:"Suco Sufresh Lata",description:"Sabores disponíveis.",price:5,image:""},
+    {id:17,category:"Adicionais",name:"Adicional: Salsicha",description:"Porção extra.",price:2,image:""},
+    {id:18,category:"Adicionais",name:"Adicional: Frango desfiado",description:"Porção extra.",price:2,image:""},
+    {id:19,category:"Adicionais",name:"Adicional: Bacon",description:"Porção extra.",price:2,image:""},
+    {id:20,category:"Adicionais",name:"Adicional: Calabresa",description:"Porção extra.",price:2,image:""},
+    {id:21,category:"Adicionais",name:"Adicional: Carne seca",description:"Porção extra.",price:2,image:""},
+    {id:22,category:"Adicionais",name:"Adicional: Cheddar",description:"Porção extra.",price:2,image:""},
+    {id:23,category:"Adicionais",name:"Adicional: Catupiry",description:"Porção extra.",price:2,image:""},
+    {id:24,category:"Adicionais",name:"Adicional: Parmesão",description:"Porção extra.",price:2,image:""},
+    {id:25,category:"Adicionais",name:"Adicional: 4 queijos",description:"Porção extra.",price:2,image:""}
+  ];
+  let activeCategory="Todos", cart=[];
+  const menuGrid=document.getElementById("menuGrid"), cartOverlay=document.getElementById("cartOverlay"), cartItemsEl=document.getElementById("cartItems"), cartTotalEl=document.getElementById("cartTotal"), cartCountEl=document.getElementById("cartCount"), orderNotesEl=document.getElementById("orderNotes");
+  document.getElementById("year").textContent=new Date().getFullYear();
+  function formatBRL(value){return value.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
+  function renderMenu(){
+    const filtered=activeCategory==="Todos"?MENU_ITEMS:MENU_ITEMS.filter(item=>item.category===activeCategory);
+    menuGrid.innerHTML=filtered.map(item=>`<article class="product-card"><div class="product-photo">${item.image?`<img src="${item.image}" alt="${item.name}">`:"<span>Espaço para foto</span>"}</div><div class="product-body"><div><div class="product-category">${item.category}</div><h3 class="product-title">${item.name}</h3><p class="product-desc">${item.description}</p></div><div class="product-footer"><span class="product-price">${formatBRL(item.price)}</span><button class="add-btn" type="button" onclick="addToCart(${item.id})">Adicionar</button></div></div></article>`).join("");
+  }
+  function addToCart(id){
+    const product=MENU_ITEMS.find(item=>item.id===id); if(!product)return;
+    const existing=cart.find(item=>item.id===id); existing?existing.qty++:cart.push({...product,qty:1});
+    renderCart(); cartOverlay.classList.add("open");
+  }
+  function changeQty(id,delta){
+    const item=cart.find(item=>item.id===id); if(!item)return;
+    item.qty+=delta; if(item.qty<=0)cart=cart.filter(item=>item.id!==id); renderCart();
+  }
+  function renderCart(){
+    cartCountEl.textContent=cart.reduce((sum,item)=>sum+item.qty,0);
+    if(cart.length===0){cartItemsEl.innerHTML='<p style="color:#666">Seu carrinho está vazio.</p>';cartTotalEl.textContent=formatBRL(0);return;}
+    const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+    cartItemsEl.innerHTML=cart.map(item=>`<div class="cart-item"><div class="cart-item-info"><strong>${item.name}</strong><span>${item.qty}x • ${formatBRL(item.price)}</span></div><div class="qty-controls"><button class="qty-btn" type="button" onclick="changeQty(${item.id},-1)" aria-label="Diminuir quantidade">-</button><span>${item.qty}</span><button class="qty-btn" type="button" onclick="changeQty(${item.id},1)" aria-label="Aumentar quantidade">+</button></div></div>`).join("");
+    cartTotalEl.textContent=formatBRL(total);
+  }
+  document.getElementById("categoryTabs").addEventListener("click",event=>{
+    const btn=event.target.closest(".tab-btn"); if(!btn)return;
+    document.querySelectorAll(".tab-btn").forEach(button=>button.classList.remove("active"));
+    btn.classList.add("active"); activeCategory=btn.dataset.category; renderMenu();
+  });
+  document.getElementById("openCartBtn").addEventListener("click",()=>cartOverlay.classList.add("open"));
+  document.getElementById("heroOrderBtn").addEventListener("click",()=>cartOverlay.classList.add("open"));
+  document.getElementById("closeCartBtn").addEventListener("click",()=>cartOverlay.classList.remove("open"));
+  cartOverlay.addEventListener("click",event=>{if(event.target===cartOverlay)cartOverlay.classList.remove("open");});
+  document.getElementById("sendWhatsAppBtn").addEventListener("click",()=>{
+    if(cart.length===0){alert("Adicione pelo menos um item ao carrinho antes de enviar o pedido.");return;}
+    const lines=cart.map(item=>`• ${item.qty}x ${item.name} (${formatBRL(item.price)})`);
+    const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0), notes=orderNotesEl.value.trim();
+    const message=["Olá! Gostaria de fazer um pedido no *Cachorro Quente No Ponto*:\n",...lines,"",`*Total:* ${formatBRL(total)}`,notes?`*Observações:* ${notes}`:""].filter(Boolean).join("\n");
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+  });
+  renderMenu();
+</script>
+</body>
+</html>
