@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cachorro Quente No Ponto | Bigorrilho - Curitiba</title>
-  <meta name="description" content="Cachorro Quente No Ponto, Rua Padre Anchieta, 2177, Bigorrilho, Curitiba. Confira o cardápio e faça seu pedido pelo WhatsApp.">
+  <meta name="description" content="Cachorro Quente No Ponto, no Bigorrilho, Curitiba. Confira o cardápio atualizado e faça seu pedido pelo WhatsApp.">
   <style>
     :root { --red:#d62828; --red-dark:#a61c1c; --yellow:#fcbf49; --yellow-dark:#e6a82e; --black:#111; --dark:#1a1a1a; --white:#fff; --gray:#b3b3b3; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -53,6 +53,12 @@
     .product-category { color:var(--red); font-size:11px; font-weight:900; text-transform:uppercase; }
     .product-title { font-size:18px; margin:4px 0; }
     .product-desc { font-size:13px; color:#555; }
+    .product-options { background:#f7f7f7; border-radius:8px; padding:12px; display:grid; gap:9px; }
+    .product-options label,.meat-options legend { font-size:12px; font-weight:700; }
+    .product-options select { width:100%; padding:9px; border:1px solid #ccc; border-radius:6px; background:white; font:inherit; }
+    .meat-options { border:0; display:grid; gap:7px; }
+    .meat-options label { display:flex; align-items:center; gap:7px; font-weight:400; }
+    .meat-options input { accent-color:var(--red); }
     .product-footer { display:flex; justify-content:space-between; align-items:center; gap:10px; border-top:1px solid #eee; padding-top:12px; }
     .product-price { font-size:18px; font-weight:900; }
     .add-btn { background:#111; color:var(--yellow); border:none; padding:10px 13px; border-radius:8px; font-weight:800; cursor:pointer; }
@@ -101,7 +107,7 @@
       <div>
         <span class="hero-tag">Bigorrilho • Curitiba – PR</span>
         <h1>Seu <span>cachorro-quente favorito</span> está aqui!</h1>
-        <p>Atendimento de segunda a sexta, das 18h30 às 23h, na Rua Padre Anchieta, 2177. Monte seu pedido no site e envie direto pelo WhatsApp.</p>
+        <p>Atendimento de segunda a sexta, das 18h30 às 23h, no Bigorrilho, Curitiba. Monte seu pedido no site e envie direto pelo WhatsApp.</p>
         <div class="hero-actions"><a href="#cardapio" class="btn-secondary">Conheça nosso cardápio</a><button type="button" class="btn-primary" id="heroOrderBtn">Faça seu pedido</button></div>
       </div>
       <div class="hero-image-box"><strong>Espaço reservado para foto principal</strong><p>Adicione uma foto de um cachorro-quente da casa.</p></div>
@@ -109,12 +115,11 @@
   </section>
   <section class="section-light" id="cardapio">
     <div class="container">
-      <div class="section-header"><h2>Nosso Cardápio Digital</h2><p>Escolha seus lanches, bebidas e adicionais e finalize seu pedido pelo WhatsApp.</p></div>
-      <div class="loyalty-banner">Não esqueça de pedir seu cartão fidelidade: complete 10 assinaturas e ganhe um DOG DUPLO!</div>
+      <div class="section-header"><h2>Nosso Cardápio Digital</h2><p>Escolha seus lanches e adicionais e finalize seu pedido pelo WhatsApp.</p></div>
       <div class="category-tabs" id="categoryTabs">
         <button class="tab-btn active" data-category="Todos" type="button">Todos</button>
-        <button class="tab-btn" data-category="Cachorros-quentes" type="button">Cachorros-quentes</button>
-        <button class="tab-btn" data-category="Bebidas" type="button">Bebidas</button>
+        <button class="tab-btn" data-category="Tradicionais" type="button">Tradicionais</button>
+        <button class="tab-btn" data-category="Especiais" type="button">Especiais</button>
         <button class="tab-btn" data-category="Adicionais" type="button">Adicionais</button>
       </div>
       <div class="menu-grid" id="menuGrid"></div>
@@ -132,18 +137,19 @@
       <div class="info-grid" id="contato">
         <div class="info-card">
           <h3>Cachorro Quente No Ponto</h3>
-          <p><strong>Endereço:</strong> Rua Padre Anchieta, 2177, Bigorrilho, Curitiba – PR</p>
+          <p><strong>Localização:</strong> Bigorrilho, Curitiba – PR</p>
           <p><strong>Horário:</strong> Segunda a sexta, das 18h30 às 23h</p>
           <p><strong>Telefone / WhatsApp:</strong> (41) 99872-6216</p>
-          <p><strong>Instagram:</strong> Perfil oficial a confirmar</p>
+          <p><strong>Instagram:</strong> <a href="https://instagram.com/cachorroquente.noponto" target="_blank" rel="noopener">@cachorroquente.noponto</a></p>
+          <p><strong>Pagamento:</strong> Cartão de débito e cartão de crédito.</p>
           <div><a href="https://wa.me/5541998726216?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" class="btn-primary" style="background:#16a34a">Chamar no WhatsApp</a></div>
         </div>
-        <div class="map-card"><iframe title="Mapa Cachorro Quente No Ponto" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua+Padre+Anchieta,+2177,+Bigorrilho,+Curitiba,+PR&amp;output=embed"></iframe></div>
+        <div class="map-card"><iframe title="Mapa do Bigorrilho, Curitiba" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Bigorrilho,+Curitiba,+PR&amp;output=embed"></iframe></div>
       </div>
     </div>
   </section>
 </main>
-<footer><p>© <span id="year"></span> Cachorro Quente No Ponto — Rua Padre Anchieta, 2177, Bigorrilho, Curitiba – PR.</p></footer>
+<footer><p>© <span id="year"></span> Cachorro Quente No Ponto — Bigorrilho, Curitiba – PR.</p></footer>
 <a href="https://wa.me/5541998726216?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" class="floating-wa">WhatsApp</a>
 <div class="cart-overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-label="Seu pedido">
   <aside class="cart-drawer">
@@ -157,31 +163,30 @@
 <script>
   const WHATSAPP_NUMBER = "5541998726216";
   const MENU_ITEMS = [
-    {id:1,category:"Cachorros-quentes",name:"Dog Simples",description:"01 salsicha, maionese, tomate, milho e batata palha.",price:8,image:""},
-    {id:2,category:"Cachorros-quentes",name:"Dog Simples com Queijo",description:"01 salsicha, maionese, tomate, milho e batata palha. Escolha: 4 queijos, catupiry, parmesão ou cheddar.",price:9,image:""},
-    {id:3,category:"Cachorros-quentes",name:"Dog Duplo",description:"02 salsichas, maionese, tomate, milho e batata palha.",price:10,image:""},
-    {id:4,category:"Cachorros-quentes",name:"Dog Duplo com Queijo",description:"02 salsichas, maionese, tomate, milho e batata palha. Escolha: 4 queijos, catupiry, parmesão ou cheddar.",price:12,image:""},
-    {id:5,category:"Cachorros-quentes",name:"Dog Frango",description:"01 salsicha, maionese, tomate, milho, batata palha e frango desfiado. Escolha: 4 queijos, catupiry, parmesão ou cheddar.",price:12,image:""},
-    {id:6,category:"Cachorros-quentes",name:"Dog Bacon",description:"01 salsicha, maionese, tomate, milho, batata palha e bacon. Escolha: 4 queijos, catupiry, parmesão ou cheddar.",price:12,image:""},
-    {id:7,category:"Cachorros-quentes",name:"Dog Calabresa",description:"01 salsicha, maionese, tomate, milho, batata palha e calabresa. Escolha: 4 queijos, catupiry, parmesão ou cheddar.",price:12,image:""},
-    {id:8,category:"Cachorros-quentes",name:"Dog Nordestino",description:"02 salsichas, maionese, tomate, milho, batata palha, carne seca e parmesão. Escolha: 4 queijos, catupiry, parmesão ou cheddar.",price:16,image:""},
-    {id:9,category:"Cachorros-quentes",name:"Dog Monstrinho",description:"01 pão, 02 salsichas, maionese, tomate, milho, batata palha, bacon, frango desfiado, calabresa e parmesão. Escolha: 4 queijos, catupiry, parmesão ou cheddar.",price:19,image:""},
-    {id:10,category:"Cachorros-quentes",name:"Dog Monstro",description:"02 pães, 02 salsichas, maionese, tomate, milho, batata palha, bacon, frango desfiado, calabresa, carne seca e parmesão. Escolha: 4 queijos, catupiry, parmesão ou cheddar.",price:21,image:""},
-    {id:11,category:"Cachorros-quentes",name:"Dog No Ponto",description:"01 salsicha, maionese, tomate, milho e batata palha. Escolha de duas carnes: bacon, calabresa, carne seca e frango desfiado. Escolha: 4 queijos, catupiry, parmesão ou cheddar.",price:16,image:""},
-    {id:12,category:"Bebidas",name:"Refrigerante Lata",description:"Coca-Cola, Fanta Laranja, Sprite, Guaraná ou Coca-Cola Zero.",price:5,image:""},
-    {id:13,category:"Bebidas",name:"Coca-Cola 600ml",description:"Garrafa 600ml.",price:6,image:""},
-    {id:14,category:"Bebidas",name:"Coca-Cola 1 Litro",description:"Garrafa 1 litro.",price:7,image:""},
-    {id:15,category:"Bebidas",name:"Água s/ ou c/ gás",description:"Garrafa individual.",price:4,image:""},
-    {id:16,category:"Bebidas",name:"Suco Sufresh Lata",description:"Sabores disponíveis.",price:5,image:""},
-    {id:17,category:"Adicionais",name:"Adicional: Salsicha",description:"Porção extra.",price:2,image:""},
-    {id:18,category:"Adicionais",name:"Adicional: Frango desfiado",description:"Porção extra.",price:2,image:""},
-    {id:19,category:"Adicionais",name:"Adicional: Bacon",description:"Porção extra.",price:2,image:""},
-    {id:20,category:"Adicionais",name:"Adicional: Calabresa",description:"Porção extra.",price:2,image:""},
-    {id:21,category:"Adicionais",name:"Adicional: Carne seca",description:"Porção extra.",price:2,image:""},
-    {id:22,category:"Adicionais",name:"Adicional: Cheddar",description:"Porção extra.",price:2,image:""},
-    {id:23,category:"Adicionais",name:"Adicional: Catupiry",description:"Porção extra.",price:2,image:""},
-    {id:24,category:"Adicionais",name:"Adicional: Parmesão",description:"Porção extra.",price:2,image:""},
-    {id:25,category:"Adicionais",name:"Adicional: 4 queijos",description:"Porção extra.",price:2,image:""}
+    {id:1,category:"Tradicionais",name:"Dog Simples",description:"1 salsicha, maionese, tomate, milho e batata palha.",price:15.5,image:""},
+    {id:2,category:"Tradicionais",name:"Dog Simples com Escolha de Queijo",description:"1 salsicha, maionese, tomate, milho e batata palha.",price:16.5,cheeseOptions:["4 queijos","Catupiry","Parmesão","Cheddar"],image:""},
+    {id:3,category:"Tradicionais",name:"Dog Duplo",description:"2 salsichas, maionese, tomate, milho e batata palha.",price:18.5,image:""},
+    {id:4,category:"Tradicionais",name:"Dog Duplo com Escolha de Queijo",description:"2 salsichas, maionese, tomate, milho e batata palha.",price:19.5,cheeseOptions:["4 queijos","Catupiry","Parmesão","Cheddar"],image:""},
+    {id:5,category:"Tradicionais",name:"Dog Frango",description:"1 salsicha, maionese, tomate, milho, batata palha e frango desfiado.",price:21.5,image:""},
+    {id:6,category:"Tradicionais",name:"Dog Bacon",description:"1 salsicha, maionese, tomate, milho, batata palha e bacon.",price:21.5,image:""},
+    {id:7,category:"Tradicionais",name:"Dog Calabresa",description:"1 salsicha, maionese, tomate, milho, batata palha e calabresa picada.",price:21.5,image:""},
+    {id:8,category:"Tradicionais",name:"Dog Nordestino",description:"2 salsichas, maionese, tomate, milho, batata palha, carne seca e parmesão.",price:24.5,image:""},
+    {id:9,category:"Tradicionais",name:"Dog Frango com 2 salsichas",description:"2 salsichas, maionese, tomate, milho, batata palha e frango desfiado.",price:22.5,image:""},
+    {id:10,category:"Tradicionais",name:"Dog Bacon com 2 salsichas",description:"2 salsichas, maionese, tomate, milho, batata palha e bacon.",price:22.5,image:""},
+    {id:11,category:"Tradicionais",name:"Dog Calabresa com 2 salsichas",description:"2 salsichas, maionese, tomate, milho, batata palha e calabresa picada.",price:22.5,image:""},
+    {id:12,category:"Especiais",name:"Dog Monstrinho",description:"1 pão, 2 salsichas, maionese, tomate, milho e batata palha; parmesão, bacon, frango e calabresa.",price:27.5,cheeseOptions:["4 queijos","Catupiry","Cheddar"],image:""},
+    {id:13,category:"Especiais",name:"Dog Monstro",description:"2 pães, 2 salsichas, maionese, tomate, milho e batata palha; parmesão, bacon, frango, calabresa e carne seca.",price:29.5,cheeseOptions:["4 queijos","Catupiry","Cheddar"],image:""},
+    {id:14,category:"Especiais",name:"Dog No Ponto",description:"1 salsicha, maionese, tomate, milho e batata palha. Escolha 2 carnes: frango, bacon, calabresa ou carne seca.",price:24.5,cheeseOptions:["4 queijos","Catupiry","Parmesão","Cheddar"],meatOptions:["Frango","Bacon","Calabresa","Carne seca"],image:""},
+    {id:15,category:"Especiais",name:"Dog No Ponto com 2 salsichas",description:"Mesma composição do Dog No Ponto, porém com 2 salsichas. Escolha 2 carnes: frango, bacon, calabresa ou carne seca.",price:25.5,cheeseOptions:["4 queijos","Catupiry","Parmesão","Cheddar"],meatOptions:["Frango","Bacon","Calabresa","Carne seca"],image:""},
+    {id:16,category:"Adicionais",name:"Salsicha",description:"Adicional.",price:2,image:""},
+    {id:17,category:"Adicionais",name:"Frango",description:"Adicional.",price:3,image:""},
+    {id:18,category:"Adicionais",name:"Bacon",description:"Adicional.",price:3,image:""},
+    {id:19,category:"Adicionais",name:"Calabresa",description:"Adicional.",price:3,image:""},
+    {id:20,category:"Adicionais",name:"Carne seca",description:"Adicional.",price:3,image:""},
+    {id:21,category:"Adicionais",name:"Cheddar",description:"Adicional.",price:2,image:""},
+    {id:22,category:"Adicionais",name:"Catupiry",description:"Adicional.",price:2,image:""},
+    {id:23,category:"Adicionais",name:"Parmesão",description:"Adicional.",price:2,image:""},
+    {id:24,category:"Adicionais",name:"4 queijos",description:"Adicional.",price:2,image:""}
   ];
   let activeCategory="Todos", cart=[];
   const menuGrid=document.getElementById("menuGrid"), cartOverlay=document.getElementById("cartOverlay"), cartItemsEl=document.getElementById("cartItems"), cartTotalEl=document.getElementById("cartTotal"), cartCountEl=document.getElementById("cartCount"), orderNotesEl=document.getElementById("orderNotes");
@@ -189,22 +194,39 @@
   function formatBRL(value){return value.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
   function renderMenu(){
     const filtered=activeCategory==="Todos"?MENU_ITEMS:MENU_ITEMS.filter(item=>item.category===activeCategory);
-    menuGrid.innerHTML=filtered.map(item=>`<article class="product-card"><div class="product-photo">${item.image?`<img src="${item.image}" alt="${item.name}">`:"<span>Espaço para foto</span>"}</div><div class="product-body"><div><div class="product-category">${item.category}</div><h3 class="product-title">${item.name}</h3><p class="product-desc">${item.description}</p></div><div class="product-footer"><span class="product-price">${formatBRL(item.price)}</span><button class="add-btn" type="button" onclick="addToCart(${item.id})">Adicionar</button></div></div></article>`).join("");
+    menuGrid.innerHTML=filtered.map(item=>{
+      const cheeseOptions=item.cheeseOptions?`<label>Escolha o queijo<select data-cheese required><option value="">Selecione</option>${item.cheeseOptions.map(cheese=>`<option value="${cheese}">${cheese}</option>`).join("")}</select></label>`:"";
+      const meatOptions=item.meatOptions?`<fieldset class="meat-options"><legend>Escolha 2 carnes</legend>${item.meatOptions.map(meat=>`<label><input type="checkbox" value="${meat}" data-meat> ${meat}</label>`).join("")}</fieldset>`:"";
+      const options=cheeseOptions||meatOptions?`<div class="product-options">${cheeseOptions}${meatOptions}</div>`:"";
+      return `<article class="product-card"><div class="product-photo">${item.image?`<img src="${item.image}" alt="${item.name}">`:"<span>Espaço para foto</span>"}</div><div class="product-body"><div><div class="product-category">${item.category}</div><h3 class="product-title">${item.name}</h3><p class="product-desc">${item.description}</p></div>${options}<div class="product-footer"><span class="product-price">${formatBRL(item.price)}</span><button class="add-btn" type="button" onclick="addToCart(${item.id},this)">Adicionar</button></div></div></article>`;
+    }).join("");
   }
-  function addToCart(id){
+  function addToCart(id,button){
     const product=MENU_ITEMS.find(item=>item.id===id); if(!product)return;
-    const existing=cart.find(item=>item.id===id); existing?existing.qty++:cart.push({...product,qty:1});
+    const card=button.closest(".product-card");
+    const cheese=card.querySelector("[data-cheese]")?.value||"";
+    const meats=[...card.querySelectorAll("[data-meat]:checked")].map(input=>input.value);
+    if(product.cheeseOptions&&!cheese){alert("Escolha uma opção de queijo.");return;}
+    if(product.meatOptions&&meats.length!==2){alert("Escolha exatamente 2 carnes.");return;}
+    const selections=[cheese,...[...meats].sort()].filter(Boolean);
+    const key=`${id}-${selections.join("-")}`;
+    const existing=cart.find(item=>item.key===key);
+    if(existing)existing.qty++;
+    else cart.push({...product,key,cheese,meats,qty:1});
     renderCart(); cartOverlay.classList.add("open");
   }
-  function changeQty(id,delta){
-    const item=cart.find(item=>item.id===id); if(!item)return;
-    item.qty+=delta; if(item.qty<=0)cart=cart.filter(item=>item.id!==id); renderCart();
+  function changeQty(key,delta){
+    const item=cart.find(item=>item.key===key); if(!item)return;
+    item.qty+=delta; if(item.qty<=0)cart=cart.filter(cartItem=>cartItem.key!==key); renderCart();
   }
   function renderCart(){
     cartCountEl.textContent=cart.reduce((sum,item)=>sum+item.qty,0);
     if(cart.length===0){cartItemsEl.innerHTML='<p style="color:#666">Seu carrinho está vazio.</p>';cartTotalEl.textContent=formatBRL(0);return;}
     const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
-    cartItemsEl.innerHTML=cart.map(item=>`<div class="cart-item"><div class="cart-item-info"><strong>${item.name}</strong><span>${item.qty}x • ${formatBRL(item.price)}</span></div><div class="qty-controls"><button class="qty-btn" type="button" onclick="changeQty(${item.id},-1)" aria-label="Diminuir quantidade">-</button><span>${item.qty}</span><button class="qty-btn" type="button" onclick="changeQty(${item.id},1)" aria-label="Aumentar quantidade">+</button></div></div>`).join("");
+    cartItemsEl.innerHTML=cart.map(item=>{
+      const choices=[item.cheese?`Queijo: ${item.cheese}`:"",item.meats?.length?`Carnes: ${item.meats.join(", ")}`:""].filter(Boolean).join(" • ");
+      return `<div class="cart-item"><div class="cart-item-info"><strong>${item.name}</strong><span>${item.qty}x • ${formatBRL(item.price)}</span>${choices?`<span>${choices}</span>`:""}</div><div class="qty-controls"><button class="qty-btn" type="button" onclick="changeQty('${item.key}',-1)" aria-label="Diminuir quantidade">-</button><span>${item.qty}</span><button class="qty-btn" type="button" onclick="changeQty('${item.key}',1)" aria-label="Aumentar quantidade">+</button></div></div>`;
+    }).join("");
     cartTotalEl.textContent=formatBRL(total);
   }
   document.getElementById("categoryTabs").addEventListener("click",event=>{
@@ -218,7 +240,10 @@
   cartOverlay.addEventListener("click",event=>{if(event.target===cartOverlay)cartOverlay.classList.remove("open");});
   document.getElementById("sendWhatsAppBtn").addEventListener("click",()=>{
     if(cart.length===0){alert("Adicione pelo menos um item ao carrinho antes de enviar o pedido.");return;}
-    const lines=cart.map(item=>`• ${item.qty}x ${item.name} (${formatBRL(item.price)})`);
+    const lines=cart.map(item=>{
+      const choices=[item.cheese?`queijo: ${item.cheese}`:"",item.meats?.length?`carnes: ${item.meats.join(", ")}`:""].filter(Boolean);
+      return `• ${item.qty}x ${item.name}${choices.length?` — ${choices.join("; ")}`:""} (${formatBRL(item.price)} cada)`;
+    });
     const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0), notes=orderNotesEl.value.trim();
     const message=["Olá! Gostaria de fazer um pedido no *Cachorro Quente No Ponto*:\n",...lines,"",`*Total:* ${formatBRL(total)}`,notes?`*Observações:* ${notes}`:""].filter(Boolean).join("\n");
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
